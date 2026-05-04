@@ -28,7 +28,7 @@
                     <i class='bx bx-compass'></i>
                     <span>Recommendations</span>
                 </a>
-                <a href="#" class="nav-item disabled" id="nav-tracker">
+                <a href="#" class="nav-item" id="nav-tracker">
                     <i class='bx bx-task'></i>
                     <span>App Tracker</span>
                 </a>
@@ -94,7 +94,7 @@
                                 <p class="step-desc">Tell us about your academic background.</p>
                                 <div class="input-group">
                                     <label>Highest Degree Earned</label>
-                                    <select required>
+                                    <select id="input-degree" required>
                                         <option value="">Select Degree...</option>
                                         <option value="highschool">High School</option>
                                         <option value="bachelors">Bachelor's Degree</option>
@@ -241,7 +241,72 @@
                             </ul>
                         </div>
                     </div>
+                </div>
 
+                <!-- App Tracker View -->
+                <div id="tracker-view" class="view-section" style="display: none;">
+                    <div class="summary-card glass-panel highlight-border">
+                        <h2><i class='bx bx-task'></i> Application Tracker & Tools</h2>
+                        <p>Use these templates and frameworks to maximize your chances of success. Customize them with your specific background and the professor's research focus.</p>
+                    </div>
+
+                    <div class="grid-2-col" style="display: flex; flex-direction: column;">
+                        
+                        <!-- Cold Email Template -->
+                        <div class="action-card glass-panel">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <h3><i class='bx bx-envelope'></i> Cold Email to Supervisor</h3>
+                                <button class="btn btn-secondary copy-btn" data-target="email-template"><i class='bx bx-copy'></i> Copy</button>
+                            </div>
+                            <div class="template-box" id="email-template">
+Subject: Prospective [PhD/MSc] Student - Fall 2027 - [Your Name] - [Your Major]
+
+Dear Prof. [Last Name],
+
+I hope this email finds you well. My name is [Your Name] and I recently graduated with a [Degree] in [Major] from [Your University] with a GPA of [GPA].
+
+I have been following your lab's recent work, particularly your publication on "[Name of their recent paper]". I was fascinated by how you approached [Specific finding/method], which strongly aligns with my own research interests in [Your specific interest].
+
+Given my [Years] years of experience working with [Skill/Tool/Topic], I am very interested in joining your research group as a [PhD/MSc] student for the Fall 2027 term. I have attached my CV and academic transcripts for your reference. 
+
+Are you currently accepting new students? I would be thrilled to have a brief chat to discuss how my background could contribute to your ongoing projects.
+
+Thank you for your time and consideration.
+
+Best regards,
+[Your Name]
+[Link to your LinkedIn/Portfolio]
+                            </div>
+                        </div>
+
+                        <!-- SOP Framework -->
+                        <div class="guide-card glass-panel">
+                            <h3><i class='bx bx-file'></i> Statement of Purpose (SOP) Framework</h3>
+                            <ul class="timeline-list">
+                                <li>
+                                    <strong>1. The Hook (Introduction)</strong>
+                                    <span>Don't start with "I am applying for...". Start with a brief, compelling story or specific academic moment that sparked your passion for this exact field.</span>
+                                </li>
+                                <li>
+                                    <strong>2. Academic Background & Competence</strong>
+                                    <span>Discuss your current degree. Highlight 1-2 specific advanced classes or projects where you excelled. Prove you have the foundational knowledge.</span>
+                                </li>
+                                <li>
+                                    <strong>3. Professional/Research Experience (The Core)</strong>
+                                    <span>Detail your work experience. Use the STAR method (Situation, Task, Action, Result). Emphasize quantifiable achievements and what you *learned*.</span>
+                                </li>
+                                <li>
+                                    <strong>4. Why This Program & University?</strong>
+                                    <span>Name specific professors (like the one you cold-emailed), specific labs, or specific courses in their curriculum. Show you did your homework.</span>
+                                </li>
+                                <li>
+                                    <strong>5. Career Goals (Conclusion)</strong>
+                                    <span>Clearly state what you plan to do *after* the degree (e.g., industry R&D, academia). End on a confident, forward-looking note.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
                 </div>
             </div>
         </main>

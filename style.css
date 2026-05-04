@@ -668,3 +668,25 @@ textarea {
     margin-top: 20px;
     line-height: 1.6;
 }
+
+/* App Tracker Styles */
+.template-box {
+    background-color: var(--sidebar-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.copy-btn {
+    padding: 5px 15px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}

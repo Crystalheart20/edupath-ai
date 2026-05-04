@@ -113,42 +113,57 @@ document.addEventListener('DOMContentLoaded', () => {
         // Extract Form Data
         const major = document.getElementById('input-major').value || 'Computer Science';
         const experience = document.getElementById('input-experience').value || '2';
+        const degree = document.getElementById('input-degree').value || 'bachelors';
 
         // Simulate Network Request / AI Generation
         setTimeout(() => {
-            generateAIResults(major, experience);
+            generateAIResults(major, experience, degree);
         }, 2500);
     });
 
     // Simulated AI Response based on dynamic inputs
-    function generateAIResults(major, experience) {
+    function generateAIResults(major, experience, degree) {
         aiLoading.style.display = 'none';
         aiResults.style.display = 'block';
 
+        // Determine Target Degree Level
+        let targetDegree = "Master's";
+        let targetBadge = "MSc";
+        if (degree === 'masters') {
+            targetDegree = "PhD/Doctoral";
+            targetBadge = "PhD";
+        } else if (degree === 'highschool') {
+            targetDegree = "Bachelor's";
+            targetBadge = "BSc";
+        }
+
         // 1. Profile Summary
         document.getElementById('res-summary').innerHTML = `
-            Your strong GPA in <strong>${major}</strong> combined with your <strong>${experience} years of industry experience</strong> makes you highly competitive for STEM graduate programs. Your desire for tuition-free or full-funding options aligns perfectly with several top-tier European and Asian university ecosystems.
+            Your background in <strong>${major}</strong> combined with your <strong>${experience} years of experience</strong> makes you highly competitive for <strong>${targetDegree}</strong> programs. Your desire for tuition-free or full-funding options aligns perfectly with several top-tier global university ecosystems.
         `;
 
         // 2. Recommendations
         const opportunities = [
             {
-                badge: "Tuition-Free", title: "MSc in Advanced " + major,
+                badge: "Tuition-Free", title: `${targetBadge} in Advanced ${major}`,
                 uni: "Technical University of Munich (TUM)", loc: "Germany",
                 match: `Excellent alignment with your ${major} background.`,
-                funding: "No tuition fee; ~€900/month living cost.", link: "#"
+                funding: "No tuition fee; ~€900/month living cost.",
+                applyUrl: "https://www.tum.de/en/studies/degree-programs"
             },
             {
-                badge: "Fully Funded", title: "Graduate Research Assistantship",
+                badge: "Fully Funded", title: `Research Assistantship (${targetBadge})`,
                 uni: "University of Toronto", loc: "Canada",
                 match: `Strong match for your research interest in ${major}.`,
-                funding: "Full tuition coverage + $25k CAD stipend.", link: "#"
+                funding: "Full tuition coverage + $25k CAD stipend.",
+                applyUrl: "https://sgs.calendar.utoronto.ca/"
             },
             {
-                badge: "High-Value Scholarship", title: "Erasmus Mundus Joint Master",
+                badge: "High-Value Scholarship", title: `Erasmus Mundus Joint ${targetBadge}`,
                 uni: "Various European Varsities", loc: "Europe",
                 match: `Perfect for global exposure in applied ${major}.`,
-                funding: "Full tuition + €1,400/month stipend.", link: "#"
+                funding: "Full tuition + €1,400/month stipend.",
+                applyUrl: "https://erasmus-plus.ec.europa.eu/opportunities"
             }
         ];
 
@@ -160,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="opp-detail"><i class='bx bx-map'></i> ${opp.loc}</div>
                 <div class="opp-detail"><i class='bx bx-check-shield'></i> ${opp.match}</div>
                 <div class="opp-detail"><i class='bx bx-wallet'></i> ${opp.funding}</div>
-                <a href="javascript:void(0)" class="opp-link view-details-btn" data-title="${opp.title}" data-uni="${opp.uni}">View Details <i class='bx bx-right-arrow-alt'></i></a>
+                <a href="javascript:void(0)" class="opp-link view-details-btn" data-title="${opp.title}" data-uni="${opp.uni}" data-apply="${opp.applyUrl}">View Details <i class='bx bx-right-arrow-alt'></i></a>
             </div>
         `).join('');
         document.getElementById('res-opportunities').innerHTML = oppHtml;
@@ -205,13 +220,20 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // Navigation logic for dashboard
+    const navProfile = document.getElementById('nav-profile');
+    const navDashboard = document.getElementById('nav-dashboard');
+    const navTracker = document.getElementById('nav-tracker');
+    const trackerView = document.getElementById('tracker-view');
+
+    // Navigation logic
     navProfile.addEventListener('click', (e) => {
         e.preventDefault();
         profileView.style.display = 'block';
         dashboardView.style.display = 'none';
+        trackerView.style.display = 'none';
         navProfile.classList.add('active');
         navDashboard.classList.remove('active');
+        navTracker.classList.remove('active');
         pageTitle.textContent = "Build Your Profile";
     });
 
@@ -219,9 +241,23 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         profileView.style.display = 'none';
         dashboardView.style.display = 'block';
+        trackerView.style.display = 'none';
         navDashboard.classList.add('active');
         navProfile.classList.remove('active');
+        navTracker.classList.remove('active');
         pageTitle.textContent = "Your Personalized Path";
+    });
+
+    navTracker.addEventListener('click', (e) => {
+        if(navTracker.classList.contains('disabled')) return;
+        e.preventDefault();
+        profileView.style.display = 'none';
+        dashboardView.style.display = 'none';
+        trackerView.style.display = 'block';
+        navTracker.classList.add('active');
+        navProfile.classList.remove('active');
+        navDashboard.classList.remove('active');
+        pageTitle.textContent = "Application Tracker";
     });
 
     // Modal Logic
@@ -236,6 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const btn = e.target.closest('.view-details-btn');
             const title = btn.getAttribute('data-title');
             const uni = btn.getAttribute('data-uni');
+            const applyUrl = btn.getAttribute('data-apply');
             
             modalTitle.textContent = `${title} at ${uni}`;
             modalBody.innerHTML = `
@@ -247,7 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <li>Official Academic Transcripts</li>
                 </ul>
                 <div style="margin-top: 20px; text-align: right;">
-                    <button class="btn btn-primary" onclick="alert('This would redirect to the official university portal.')">Apply Now</button>
+                    <button class="btn btn-primary" onclick="window.open('${applyUrl}', '_blank')">Apply Now</button>
                 </div>
             `;
             modal.style.display = "block";
@@ -262,5 +299,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.target == modal) {
             modal.style.display = "none";
         }
+    });
+
+    // Copy to Clipboard Logic
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const targetId = e.currentTarget.getAttribute('data-target');
+            const textToCopy = document.getElementById(targetId).innerText;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalHtml = e.currentTarget.innerHTML;
+                e.currentTarget.innerHTML = "<i class='bx bx-check'></i> Copied!";
+                setTimeout(() => { e.currentTarget.innerHTML = originalHtml; }, 2000);
+            });
+        });
     });
 });
