@@ -1,327 +1,176 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduPath AI</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <!-- Boxicons for icons -->
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>EduPath AI - Your Academic Advisor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="app-container">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="logo">
-                <i class='bx bxs-graduation'></i>
-                <span>EduPath AI</span>
-            </div>
-            <nav class="nav-menu">
-                <a href="#" class="nav-item active" id="nav-profile">
-                    <i class='bx bx-user'></i>
-                    <span>Profile Builder</span>
-                </a>
-                <a href="#" class="nav-item" id="nav-dashboard" style="display: none;">
-                    <i class='bx bx-compass'></i>
-                    <span>Recommendations</span>
-                </a>
-                <a href="#" class="nav-item" id="nav-tracker">
-                    <i class='bx bx-task'></i>
-                    <span>App Tracker</span>
-                </a>
-            </nav>
-            <div class="theme-switch-wrapper">
-                <label class="theme-switch" for="checkbox">
-                    <input type="checkbox" id="checkbox" />
-                    <div class="slider round">
-                        <i class='bx bx-moon'></i>
-                        <i class='bx bx-sun'></i>
-                    </div>
-                </label>
-                <em>Enable Light Mode</em>
-            </div>
-        </aside>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Header -->
-            <header class="top-header">
-                <h1 id="page-title">Build Your Profile</h1>
-                <div class="user-info">
-                    <div class="avatar"><i class='bx bx-user'></i></div>
-                </div>
+    <main class="app-container">
+        
+        <!-- View 1: Profile Builder -->
+        <section id="profile-builder" class="view active">
+            <header>
+                <h1>EduPath <span class="text-gradient">AI</span></h1>
+                <p>Discover personalized, fully-funded global educational opportunities.</p>
             </header>
 
-            <div class="scroll-area">
-                <!-- Profile Wizard View -->
-                <div id="profile-view" class="view-section active">
-                    <div class="progress-container">
-                        <div class="progress-bar" id="progress-bar"></div>
-                        <div class="progress-steps">
-                            <div class="step active" data-step="1">1. Basics</div>
-                            <div class="step" data-step="2">2. Education</div>
-                            <div class="step" data-step="3">3. Experience</div>
-                            <div class="step" data-step="4">4. Goals</div>
-                        </div>
-                    </div>
-
-                    <div class="form-card glass-panel">
-                        <form id="profile-form">
-                            <!-- Step 1 -->
-                            <div class="form-step active" id="step-1">
-                                <h2>Basic Information</h2>
-                                <p class="step-desc">Let's start with the essentials to tailor your experience.</p>
-                                <div class="input-group">
-                                    <label>Nationality / Citizenship</label>
-                                    <input type="text" placeholder="e.g. Indian, Nigerian, American" required>
-                                </div>
-                                <div class="input-group">
-                                    <label>Current Country of Residence</label>
-                                    <input type="text" placeholder="e.g. UAE" required>
-                                </div>
-                                <div class="input-group">
-                                    <label>Language Proficiency (IELTS/TOEFL)</label>
-                                    <input type="text" placeholder="e.g. IELTS 7.5">
-                                </div>
-                            </div>
-
-                            <!-- Step 2 -->
-                            <div class="form-step" id="step-2">
-                                <h2>Education History</h2>
-                                <p class="step-desc">Tell us about your academic background.</p>
-                                <div class="input-group">
-                                    <label>Highest Degree Earned</label>
-                                    <select id="input-degree" required>
-                                        <option value="">Select Degree...</option>
-                                        <option value="highschool">High School</option>
-                                        <option value="bachelors">Bachelor's Degree</option>
-                                        <option value="masters">Master's Degree</option>
-                                    </select>
-                                </div>
-                                <div class="input-group">
-                                    <label>Major / Field of Study</label>
-                                    <input type="text" id="input-major" placeholder="e.g. Computer Science" required>
-                                </div>
-                                <div class="input-group">
-                                    <label>GPA / Grades</label>
-                                    <input type="text" placeholder="e.g. 3.8/4.0" required>
-                                </div>
-                                <div class="input-group">
-                                    <label>Upload Transcript (Optional)</label>
-                                    <div class="file-upload">
-                                        <i class='bx bx-cloud-upload'></i>
-                                        <span>Click to browse or drag file here</span>
-                                        <input type="file" hidden>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Step 3 -->
-                            <div class="form-step" id="step-3">
-                                <h2>Professional Experience</h2>
-                                <p class="step-desc">Any work or research experience?</p>
-                                <div class="input-group">
-                                    <label>Years of Experience</label>
-                                    <input type="number" id="input-experience" placeholder="e.g. 2" required>
-                                </div>
-                                <div class="input-group">
-                                    <label>Recent Role / Title</label>
-                                    <input type="text" placeholder="e.g. Software Engineer">
-                                </div>
-                                <div class="input-group">
-                                    <label>Key Achievements / Skills</label>
-                                    <textarea placeholder="e.g. Led a team of 3, Python, React..."></textarea>
-                                </div>
-                                <div class="input-group">
-                                    <label>Upload CV (Optional)</label>
-                                    <div class="file-upload">
-                                        <i class='bx bx-cloud-upload'></i>
-                                        <span>Click to browse or drag file here</span>
-                                        <input type="file" hidden>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Step 4 -->
-                            <div class="form-step" id="step-4">
-                                <h2>Goals & Preferences</h2>
-                                <p class="step-desc">What are you looking to achieve?</p>
-                                <div class="input-group">
-                                    <label>Preferred Fields of Study</label>
-                                    <input type="text" placeholder="e.g. Data Science, AI" required>
-                                </div>
-                                <div class="input-group">
-                                    <label>Preferred Countries / Regions</label>
-                                    <input type="text" placeholder="e.g. Germany, Canada, US" required>
-                                </div>
-                                <div class="input-group">
-                                    <label>Financial Situation / Budget (Select all that apply)</label>
-                                    <div class="checkbox-group" id="input-finance">
-                                        <label class="custom-checkbox">
-                                            <input type="checkbox" name="finance" value="Full Funding">
-                                            <span>Need Full Funding / Assistantship</span>
-                                        </label>
-                                        <label class="custom-checkbox">
-                                            <input type="checkbox" name="finance" value="Tuition-Free">
-                                            <span>Looking for Tuition-Free + Low Living Cost</span>
-                                        </label>
-                                        <label class="custom-checkbox">
-                                            <input type="checkbox" name="finance" value="Partial Scholarship">
-                                            <span>Can afford some tuition (Partial Scholarship)</span>
-                                        </label>
-                                        <label class="custom-checkbox">
-                                            <input type="checkbox" name="finance" value="Self-funded">
-                                            <span>Self-funded</span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="input-group">
-                                    <label>Long-term Goal</label>
-                                    <select required>
-                                        <option value="pr">Permanent Residency / Citizenship</option>
-                                        <option value="work">Work abroad for a few years</option>
-                                        <option value="return">Return to home country</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="form-actions">
-                                <button type="button" class="btn btn-secondary" id="btn-prev" style="display: none;">Back</button>
-                                <button type="button" class="btn btn-primary" id="btn-next">Next Step</button>
-                                <button type="submit" class="btn btn-primary" id="btn-submit" style="display: none;">Generate My Path</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- Dashboard/Recommendations View -->
-                <div id="dashboard-view" class="view-section" style="display: none;">
+            <div class="split-layout">
+                <form id="profile-form" class="glass-panel">
+                    <h2>Tell me about yourself</h2>
                     
-                    <!-- Loading State -->
-                    <div id="ai-loading" class="ai-loading">
-                        <div class="spinner"></div>
-                        <p>Analyzing your profile and finding the best global opportunities...</p>
+                    <!-- CV Upload Section -->
+                    <div class="cv-upload-area" id="cv-dropzone">
+                        <input type="file" id="cv-upload" accept=".pdf,.doc,.docx" hidden>
+                        <label for="cv-upload" class="upload-label">
+                            <span class="upload-icon">📄</span>
+                            <span id="upload-text"><strong>Upload CV (PDF)</strong> to Auto-Fill Profile</span>
+                        </label>
+                    </div>
+                    
+                    <div class="divider"><span>OR FILL MANUALLY</span></div>
+                    
+                    <div class="form-group">
+                        <label for="degree">Current/Past Degree</label>
+                        <input type="text" id="degree" placeholder="e.g. BSc Computer Science" required>
                     </div>
 
-                    <!-- Results Content -->
-                    <div id="ai-results" style="display: none;">
-                        <div class="summary-card glass-panel highlight-border">
-                            <h2><i class='bx bxs-magic-wand'></i> Profile Summary & Strengths</h2>
-                            <p id="res-summary">Your strong GPA in Computer Science combined with 2 years of industry experience makes you highly competitive for STEM graduate programs.</p>
-                        </div>
+                    <div class="form-group">
+                        <label for="gpa">GPA / Grade</label>
+                        <input type="text" id="gpa" placeholder="e.g. 4.5/5.0 or First Class" required>
+                    </div>
 
-                        <h3 class="section-title">Personalized Opportunity Recommendations</h3>
-                        <div class="opportunities-grid" id="res-opportunities">
-                            <!-- Populated by JS -->
-                        </div>
+                    <div class="form-group">
+                        <label for="experience">Work Experience</label>
+                        <textarea id="experience" rows="3" placeholder="e.g. 2 years as Data Analyst" required></textarea>
+                    </div>
 
-                        <div class="grid-2-col">
-                            <div class="guide-card glass-panel">
-                                <h3><i class='bx bxs-map-alt'></i> Application Guide</h3>
-                                <ul class="timeline-list" id="res-guide">
-                                    <!-- Populated by JS -->
-                                </ul>
-                            </div>
-                            
-                            <div class="pr-card glass-panel">
-                                <h3><i class='bx bx-world' ></i> PR & Settlement Pathways</h3>
-                                <div class="accordion" id="res-pr">
-                                    <!-- Populated by JS -->
-                                </div>
-                            </div>
-                        </div>
+                    <div class="form-group">
+                        <label for="budget">Budget / Funding Goal</label>
+                        <select id="budget" required>
+                            <option value="">Select an option...</option>
+                            <option value="fully-funded">Need Fully Funded / Scholarships</option>
+                            <option value="tuition-free">Tuition-Free Universities are OK</option>
+                            <option value="self-funded">Self-Funded (Flexible Budget)</option>
+                        </select>
+                    </div>
 
-                        <div class="action-card glass-panel">
-                            <h3><i class='bx bx-check-square'></i> Actionable Next Steps</h3>
-                            <ul class="checklist" id="res-actions">
-                                <!-- Populated by JS -->
-                            </ul>
-                        </div>
+                    <div class="form-group">
+                        <label for="goals">Target Degree & Location</label>
+                        <input type="text" id="goals" placeholder="e.g. MSc Data Science in Europe" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Generate My Path 🚀</button>
+                </form>
+
+                <div class="hero-image-container glass-panel">
+                    <img src="assets/education_campus.png" alt="Vibrant Education Campus" class="hero-image">
+                    <div class="hero-text">
+                        <h3>Your Global Future Awaits</h3>
+                        <p>Unlock premium scholarships and top-tier research programs globally.</p>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- App Tracker View -->
-                <div id="tracker-view" class="view-section" style="display: none;">
-                    <div class="summary-card glass-panel highlight-border">
-                        <h2><i class='bx bx-task'></i> Application Tracker & Tools</h2>
-                        <p>Use these templates and frameworks to maximize your chances of success. Customize them with your specific background and the professor's research focus.</p>
-                    </div>
+        <!-- View 2: Dashboard -->
+        <section id="dashboard" class="view hidden">
+            <header class="dashboard-header">
+                <div>
+                    <h1>Your <span class="text-gradient">EduPath</span></h1>
+                    <p id="user-greeting">Welcome! Here are your personalized recommendations.</p>
+                </div>
+                <button id="btn-back" class="btn-secondary">Edit Profile</button>
+            </header>
 
-                    <div class="grid-2-col" style="display: flex; flex-direction: column;">
+            <!-- Global Banner -->
+            <div class="glass-panel global-banner">
+                <img src="assets/global_travel.png" alt="Global Travel" class="banner-image">
+                <div class="banner-content">
+                    <h2>Your Gateway to International Studies</h2>
+                    <p>We've found excellent matches in Europe and North America that fit your profile and budget goals.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                
+                <!-- Profile Strengths -->
+                <div class="glass-panel strengths-card">
+                    <h3>✨ Profile Strengths</h3>
+                    <p id="strengths-text">Your exceptional academic record combined with practical industry experience makes you a highly competitive candidate for top-tier graduate STEM programs.</p>
+                </div>
+
+                <!-- Tracker & Calendar -->
+                <div class="glass-panel tracker-card">
+                    <h3>📅 Application Tracker</h3>
+                    <ul class="tracker-list">
+                        <li>
+                            <label><input type="checkbox"> McGill University</label>
+                            <span class="badge badge-urgent">Sept</span>
+                        </li>
+                        <li>
+                            <label><input type="checkbox"> UBC Mastercard</label>
+                            <span class="badge badge-warning">Nov</span>
+                        </li>
+                        <li>
+                            <label><input type="checkbox"> NTNU Norway</label>
+                            <span class="badge">Dec 1</span>
+                        </li>
+                        <li>
+                            <label><input type="checkbox"> RWTH Aachen</label>
+                            <span class="badge">Mar 1</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="glass-panel recommendations-card full-width">
+                    <h3>🎓 Top Recommendations</h3>
+                    <div class="rec-grid">
                         
-                        <!-- Cold Email Template -->
-                        <div class="action-card glass-panel">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                                <h3><i class='bx bx-envelope'></i> Cold Email to Supervisor</h3>
-                                <button class="btn btn-secondary copy-btn" data-target="email-template"><i class='bx bx-copy'></i> Copy</button>
-                            </div>
-                            <div class="template-box" id="email-template">
-Subject: Prospective [PhD/MSc] Student - Fall 2027 - [Your Name] - [Your Major]
-
-Dear Prof. [Last Name],
-
-I hope this email finds you well. My name is [Your Name] and I recently graduated with a [Degree] in [Major] from [Your University] with a GPA of [GPA].
-
-I have been following your lab's recent work, particularly your publication on "[Name of their recent paper]". I was fascinated by how you approached [Specific finding/method], which strongly aligns with my own research interests in [Your specific interest].
-
-Given my [Years] years of experience working with [Skill/Tool/Topic], I am very interested in joining your research group as a [PhD/MSc] student for the Fall 2027 term. I have attached my CV and academic transcripts for your reference. 
-
-Are you currently accepting new students? I would be thrilled to have a brief chat to discuss how my background could contribute to your ongoing projects.
-
-Thank you for your time and consideration.
-
-Best regards,
-[Your Name]
-[Link to your LinkedIn/Portfolio]
+                        <div class="rec-item featured">
+                            <img src="assets/research_lab.png" alt="Research Lab" class="rec-image">
+                            <div class="rec-content">
+                                <span class="tag tag-accent">Fully Funded</span>
+                                <h4>Erasmus Mundus BDMA</h4>
+                                <p>MSc Big Data • EU</p>
+                                <p class="rec-desc">Prestigious joint degree. Your Fintech work experience is a huge plus. €1000/month stipend.</p>
                             </div>
                         </div>
 
-                        <!-- SOP Framework -->
-                        <div class="guide-card glass-panel">
-                            <h3><i class='bx bx-file'></i> Statement of Purpose (SOP) Framework</h3>
-                            <ul class="timeline-list">
-                                <li>
-                                    <strong>1. The Hook (Introduction)</strong>
-                                    <span>Don't start with "I am applying for...". Start with a brief, compelling story or specific academic moment that sparked your passion for this exact field.</span>
-                                </li>
-                                <li>
-                                    <strong>2. Academic Background & Competence</strong>
-                                    <span>Discuss your current degree. Highlight 1-2 specific advanced classes or projects where you excelled. Prove you have the foundational knowledge.</span>
-                                </li>
-                                <li>
-                                    <strong>3. Professional/Research Experience (The Core)</strong>
-                                    <span>Detail your work experience. Use the STAR method (Situation, Task, Action, Result). Emphasize quantifiable achievements and what you *learned*.</span>
-                                </li>
-                                <li>
-                                    <strong>4. Why This Program & University?</strong>
-                                    <span>Name specific professors (like the one you cold-emailed), specific labs, or specific courses in their curriculum. Show you did your homework.</span>
-                                </li>
-                                <li>
-                                    <strong>5. Career Goals (Conclusion)</strong>
-                                    <span>Clearly state what you plan to do *after* the degree (e.g., industry R&D, academia). End on a confident, forward-looking note.</span>
-                                </li>
-                            </ul>
+                        <div class="rec-item">
+                            <div class="rec-content">
+                                <span class="tag">Tuition-Free</span>
+                                <h4>RWTH Aachen University</h4>
+                                <p>MSc Data Science • Germany</p>
+                                <p class="rec-desc">Perfect match for your CS background. Covers tuition, just semester fee required. Strong PR pathway.</p>
+                            </div>
                         </div>
-
+                        
+                        <div class="rec-item">
+                            <div class="rec-content">
+                                <span class="tag tag-warning">Assistantships</span>
+                                <h4>University of Alberta</h4>
+                                <p>MSc Computer Science • Canada</p>
+                                <p class="rec-desc">Thesis-based programs are funded with a GRA/GTA (~$25k CAD/year). Highly realistic PR route.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </main>
 
-        <!-- Details Modal -->
-        <div id="details-modal" class="modal">
-            <div class="modal-content glass-panel">
-                <span class="close-btn">&times;</span>
-                <h2 id="modal-title">Opportunity Details</h2>
-                <div id="modal-body">
-                    <!-- Dynamic content -->
-                </div>
             </div>
-        </div>
-    </div>
+        </section>
+
+    </main>
+
     <script src="app.js"></script>
 </body>
 </html>
