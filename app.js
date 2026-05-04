@@ -1,0 +1,222 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // Theme Toggle
+    const themeSwitch = document.getElementById('checkbox');
+    const root = document.documentElement;
+    const themeLabel = document.querySelector('.theme-switch-wrapper em');
+
+    themeSwitch.addEventListener('change', (e) => {
+        if (e.target.checked) {
+            root.setAttribute('data-theme', 'light');
+            themeLabel.textContent = 'Enable Dark Mode';
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            themeLabel.textContent = 'Enable Light Mode';
+        }
+    });
+
+    // Form Wizard Logic
+    let currentStep = 1;
+    const totalSteps = 4;
+    
+    const btnNext = document.getElementById('btn-next');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnSubmit = document.getElementById('btn-submit');
+    const progressBar = document.querySelector('.progress-bar');
+    
+    function updateWizard() {
+        // Update Form Steps
+        document.querySelectorAll('.form-step').forEach(step => {
+            step.classList.remove('active');
+        });
+        document.getElementById(`step-${currentStep}`).classList.add('active');
+
+        // Update Progress Bar
+        const progressPercentage = ((currentStep - 1) / (totalSteps - 1)) * 100;
+        progressBar.style.setProperty('--progress', `${progressPercentage}%`);
+
+        // Update Progress Labels
+        document.querySelectorAll('.progress-steps .step').forEach((el, index) => {
+            if (index < currentStep) {
+                el.classList.add('active');
+            } else {
+                el.classList.remove('active');
+            }
+        });
+
+        // Update Buttons
+        if (currentStep === 1) {
+            btnPrev.style.display = 'none';
+        } else {
+            btnPrev.style.display = 'block';
+        }
+
+        if (currentStep === totalSteps) {
+            btnNext.style.display = 'none';
+            btnSubmit.style.display = 'block';
+        } else {
+            btnNext.style.display = 'block';
+            btnSubmit.style.display = 'none';
+        }
+    }
+
+    btnNext.addEventListener('click', () => {
+        // Basic validation check (just checking if required fields are filled)
+        const currentFormStep = document.getElementById(`step-${currentStep}`);
+        const inputs = currentFormStep.querySelectorAll('input[required], select[required]');
+        let valid = true;
+        inputs.forEach(input => {
+            if (!input.value) valid = false;
+        });
+
+        if (!valid) {
+            alert('Please fill out all required fields.');
+            return;
+        }
+
+        if (currentStep < totalSteps) {
+            currentStep++;
+            updateWizard();
+        }
+    });
+
+    btnPrev.addEventListener('click', () => {
+        if (currentStep > 1) {
+            currentStep--;
+            updateWizard();
+        }
+    });
+
+    // Form Submit -> Simulate AI
+    const profileForm = document.getElementById('profile-form');
+    const profileView = document.getElementById('profile-view');
+    const dashboardView = document.getElementById('dashboard-view');
+    const aiLoading = document.getElementById('ai-loading');
+    const aiResults = document.getElementById('ai-results');
+    const pageTitle = document.getElementById('page-title');
+    
+    const navProfile = document.getElementById('nav-profile');
+    const navDashboard = document.getElementById('nav-dashboard');
+
+    profileForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Switch Views
+        profileView.style.display = 'none';
+        dashboardView.style.display = 'block';
+        pageTitle.textContent = "Your Personalized Path";
+        
+        // Update Nav
+        navProfile.classList.remove('active');
+        navDashboard.classList.add('active');
+        navDashboard.style.display = 'flex';
+
+        // Simulate Network Request / AI Generation
+        setTimeout(() => {
+            generateAIResults();
+        }, 2500);
+    });
+
+    // Simulated AI Response based on prompt structure
+    function generateAIResults() {
+        aiLoading.style.display = 'none';
+        aiResults.style.display = 'block';
+
+        // 1. Profile Summary
+        document.getElementById('res-summary').innerHTML = `
+            Your strong GPA in Computer Science combined with your industry experience makes you highly competitive for STEM graduate programs. Your desire for tuition-free or full-funding options aligns perfectly with several top-tier European and Asian university ecosystems.
+        `;
+
+        // 2. Recommendations
+        const opportunities = [
+            {
+                badge: "Tuition-Free", title: "MSc in Informatics",
+                uni: "Technical University of Munich (TUM)", loc: "Germany",
+                match: "Excellent alignment with your CS background.",
+                funding: "No tuition fee; ~€900/month living cost.", link: "#"
+            },
+            {
+                badge: "Fully Funded", title: "Graduate Research Assistantship",
+                uni: "University of Toronto", loc: "Canada",
+                match: "Strong match for your research interest in AI.",
+                funding: "Full tuition coverage + $25k CAD stipend.", link: "#"
+            },
+            {
+                badge: "High-Value Scholarship", title: "Erasmus Mundus Joint Master",
+                uni: "Various European Varsities", loc: "Europe",
+                match: "Perfect for global exposure in Data Science.",
+                funding: "Full tuition + €1,400/month stipend.", link: "#"
+            }
+        ];
+
+        const oppHtml = opportunities.map(opp => `
+            <div class="opp-card">
+                <span class="opp-badge">${opp.badge}</span>
+                <div class="opp-title">${opp.title}</div>
+                <div class="opp-detail"><i class='bx bxs-institution'></i> ${opp.uni}</div>
+                <div class="opp-detail"><i class='bx bx-map'></i> ${opp.loc}</div>
+                <div class="opp-detail"><i class='bx bx-check-shield'></i> ${opp.match}</div>
+                <div class="opp-detail"><i class='bx bx-wallet'></i> ${opp.funding}</div>
+                <a href="${opp.link}" class="opp-link">View Details <i class='bx bx-right-arrow-alt'></i></a>
+            </div>
+        `).join('');
+        document.getElementById('res-opportunities').innerHTML = oppHtml;
+
+        // 3. Application Guide
+        document.getElementById('res-guide').innerHTML = `
+            <li>
+                <strong>Update CV / Resume</strong>
+                <span>Highlight your recent React/Python project.</span>
+            </li>
+            <li>
+                <strong>Draft Statement of Purpose (SOP)</strong>
+                <span>Emphasize your 2 years of experience and how it prepares you for advanced research.</span>
+            </li>
+            <li>
+                <strong>Gather Recommendation Letters</strong>
+                <span>Contact your former manager and a CS professor by next week.</span>
+            </li>
+            <li>
+                <strong>Take Language Test</strong>
+                <span>Ensure your IELTS is valid or book a new slot before October.</span>
+            </li>
+        `;
+
+        // 4. PR / Settlement
+        document.getElementById('res-pr').innerHTML = `
+            <div class="accordion-item">
+                <div class="accordion-header">Germany (TUM)</div>
+                <div class="accordion-content">18-month post-study work visa. Pathway to PR (Niederlassungserlaubnis) typically available after 2 years of working in a field related to your degree. Tech jobs are in high demand.</div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">Canada (UofT)</div>
+                <div class="accordion-content">Up to 3-year Post-Graduation Work Permit (PGWP). Exceptional pathway to PR via Express Entry (Canadian Experience Class), heavily favoring Canadian degree holders.</div>
+            </div>
+        `;
+
+        // 5. Actions
+        document.getElementById('res-actions').innerHTML = `
+            <li><i class='bx bx-calendar-check'></i> <span>Mark application deadlines for TUM (May 31st).</span></li>
+            <li><i class='bx bx-file-find'></i> <span>Review our SOP Templates in the App Tracker.</span></li>
+            <li><i class='bx bx-book-reader'></i> <span>Would you like me to help you build a 6-month application calendar?</span></li>
+        `;
+    }
+
+    // Navigation logic for dashboard
+    navProfile.addEventListener('click', (e) => {
+        e.preventDefault();
+        profileView.style.display = 'block';
+        dashboardView.style.display = 'none';
+        navProfile.classList.add('active');
+        navDashboard.classList.remove('active');
+        pageTitle.textContent = "Build Your Profile";
+    });
+
+    navDashboard.addEventListener('click', (e) => {
+        e.preventDefault();
+        profileView.style.display = 'none';
+        dashboardView.style.display = 'block';
+        navDashboard.classList.add('active');
+        navProfile.classList.remove('active');
+        pageTitle.textContent = "Your Personalized Path";
+    });
+});

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPath AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class='bx bxs-graduation'></i>
+                <span>EduPath AI</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="nav-profile">
+                    <i class='bx bx-user'></i>
+                    <span>Profile Builder</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-dashboard" style="display: none;">
+                    <i class='bx bx-compass'></i>
+                    <span>Recommendations</span>
+                </a>
+                <a href="#" class="nav-item disabled" id="nav-tracker">
+                    <i class='bx bx-task'></i>
+                    <span>App Tracker</span>
+                </a>
+            </nav>
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch" for="checkbox">
+                    <input type="checkbox" id="checkbox" />
+                    <div class="slider round">
+                        <i class='bx bx-moon'></i>
+                        <i class='bx bx-sun'></i>
+                    </div>
+                </label>
+                <em>Enable Light Mode</em>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <h1 id="page-title">Build Your Profile</h1>
+                <div class="user-info">
+                    <div class="avatar"><i class='bx bx-user'></i></div>
+                </div>
+            </header>
+
+            <div class="scroll-area">
+                <!-- Profile Wizard View -->
+                <div id="profile-view" class="view-section active">
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                        <div class="progress-steps">
+                            <div class="step active" data-step="1">1. Basics</div>
+                            <div class="step" data-step="2">2. Education</div>
+                            <div class="step" data-step="3">3. Experience</div>
+                            <div class="step" data-step="4">4. Goals</div>
+                        </div>
+                    </div>
+
+                    <div class="form-card glass-panel">
+                        <form id="profile-form">
+                            <!-- Step 1 -->
+                            <div class="form-step active" id="step-1">
+                                <h2>Basic Information</h2>
+                                <p class="step-desc">Let's start with the essentials to tailor your experience.</p>
+                                <div class="input-group">
+                                    <label>Nationality / Citizenship</label>
+                                    <input type="text" placeholder="e.g. Indian, Nigerian, American" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Current Country of Residence</label>
+                                    <input type="text" placeholder="e.g. UAE" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Language Proficiency (IELTS/TOEFL)</label>
+                                    <input type="text" placeholder="e.g. IELTS 7.5">
+                                </div>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="form-step" id="step-2">
+                                <h2>Education History</h2>
+                                <p class="step-desc">Tell us about your academic background.</p>
+                                <div class="input-group">
+                                    <label>Highest Degree Earned</label>
+                                    <select required>
+                                        <option value="">Select Degree...</option>
+                                        <option value="highschool">High School</option>
+                                        <option value="bachelors">Bachelor's Degree</option>
+                                        <option value="masters">Master's Degree</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Major / Field of Study</label>
+                                    <input type="text" placeholder="e.g. Computer Science" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>GPA / Grades</label>
+                                    <input type="text" placeholder="e.g. 3.8/4.0" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Upload Transcript (Optional)</label>
+                                    <div class="file-upload">
+                                        <i class='bx bx-cloud-upload'></i>
+                                        <span>Click to browse or drag file here</span>
+                                        <input type="file" hidden>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="form-step" id="step-3">
+                                <h2>Professional Experience</h2>
+                                <p class="step-desc">Any work or research experience?</p>
+                                <div class="input-group">
+                                    <label>Years of Experience</label>
+                                    <input type="number" placeholder="e.g. 2" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Recent Role / Title</label>
+                                    <input type="text" placeholder="e.g. Software Engineer">
+                                </div>
+                                <div class="input-group">
+                                    <label>Key Achievements / Skills</label>
+                                    <textarea placeholder="e.g. Led a team of 3, Python, React..."></textarea>
+                                </div>
+                                <div class="input-group">
+                                    <label>Upload CV (Optional)</label>
+                                    <div class="file-upload">
+                                        <i class='bx bx-cloud-upload'></i>
+                                        <span>Click to browse or drag file here</span>
+                                        <input type="file" hidden>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 4 -->
+                            <div class="form-step" id="step-4">
+                                <h2>Goals & Preferences</h2>
+                                <p class="step-desc">What are you looking to achieve?</p>
+                                <div class="input-group">
+                                    <label>Preferred Fields of Study</label>
+                                    <input type="text" placeholder="e.g. Data Science, AI" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Preferred Countries / Regions</label>
+                                    <input type="text" placeholder="e.g. Germany, Canada, US" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Financial Situation / Budget</label>
+                                    <select required>
+                                        <option value="full_funding">Need Full Funding / Assistantship</option>
+                                        <option value="tuition_free">Looking for Tuition-Free + Low Living Cost</option>
+                                        <option value="partial">Can afford some tuition (Partial Scholarship)</option>
+                                        <option value="self">Self-funded</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Long-term Goal</label>
+                                    <select required>
+                                        <option value="pr">Permanent Residency / Citizenship</option>
+                                        <option value="work">Work abroad for a few years</option>
+                                        <option value="return">Return to home country</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="btn-prev" style="display: none;">Back</button>
+                                <button type="button" class="btn btn-primary" id="btn-next">Next Step</button>
+                                <button type="submit" class="btn btn-primary" id="btn-submit" style="display: none;">Generate My Path</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Dashboard/Recommendations View -->
+                <div id="dashboard-view" class="view-section" style="display: none;">
+                    
+                    <!-- Loading State -->
+                    <div id="ai-loading" class="ai-loading">
+                        <div class="spinner"></div>
+                        <p>Analyzing your profile and finding the best global opportunities...</p>
+                    </div>
+
+                    <!-- Results Content -->
+                    <div id="ai-results" style="display: none;">
+                        <div class="summary-card glass-panel highlight-border">
+                            <h2><i class='bx bxs-magic-wand'></i> Profile Summary & Strengths</h2>
+                            <p id="res-summary">Your strong GPA in Computer Science combined with 2 years of industry experience makes you highly competitive for STEM graduate programs.</p>
+                        </div>
+
+                        <h3 class="section-title">Personalized Opportunity Recommendations</h3>
+                        <div class="opportunities-grid" id="res-opportunities">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <div class="grid-2-col">
+                            <div class="guide-card glass-panel">
+                                <h3><i class='bx bxs-map-alt'></i> Application Guide</h3>
+                                <ul class="timeline-list" id="res-guide">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+                            
+                            <div class="pr-card glass-panel">
+                                <h3><i class='bx bx-world' ></i> PR & Settlement Pathways</h3>
+                                <div class="accordion" id="res-pr">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-card glass-panel">
+                            <h3><i class='bx bx-check-square'></i> Actionable Next Steps</h3>
+                            <ul class="checklist" id="res-actions">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
