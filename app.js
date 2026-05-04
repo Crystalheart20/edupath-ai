@@ -110,40 +110,44 @@ document.addEventListener('DOMContentLoaded', () => {
         navDashboard.classList.add('active');
         navDashboard.style.display = 'flex';
 
+        // Extract Form Data
+        const major = document.getElementById('input-major').value || 'Computer Science';
+        const experience = document.getElementById('input-experience').value || '2';
+
         // Simulate Network Request / AI Generation
         setTimeout(() => {
-            generateAIResults();
+            generateAIResults(major, experience);
         }, 2500);
     });
 
-    // Simulated AI Response based on prompt structure
-    function generateAIResults() {
+    // Simulated AI Response based on dynamic inputs
+    function generateAIResults(major, experience) {
         aiLoading.style.display = 'none';
         aiResults.style.display = 'block';
 
         // 1. Profile Summary
         document.getElementById('res-summary').innerHTML = `
-            Your strong GPA in Computer Science combined with your industry experience makes you highly competitive for STEM graduate programs. Your desire for tuition-free or full-funding options aligns perfectly with several top-tier European and Asian university ecosystems.
+            Your strong GPA in <strong>${major}</strong> combined with your <strong>${experience} years of industry experience</strong> makes you highly competitive for STEM graduate programs. Your desire for tuition-free or full-funding options aligns perfectly with several top-tier European and Asian university ecosystems.
         `;
 
         // 2. Recommendations
         const opportunities = [
             {
-                badge: "Tuition-Free", title: "MSc in Informatics",
+                badge: "Tuition-Free", title: "MSc in Advanced " + major,
                 uni: "Technical University of Munich (TUM)", loc: "Germany",
-                match: "Excellent alignment with your CS background.",
+                match: `Excellent alignment with your ${major} background.`,
                 funding: "No tuition fee; ~€900/month living cost.", link: "#"
             },
             {
                 badge: "Fully Funded", title: "Graduate Research Assistantship",
                 uni: "University of Toronto", loc: "Canada",
-                match: "Strong match for your research interest in AI.",
+                match: `Strong match for your research interest in ${major}.`,
                 funding: "Full tuition coverage + $25k CAD stipend.", link: "#"
             },
             {
                 badge: "High-Value Scholarship", title: "Erasmus Mundus Joint Master",
                 uni: "Various European Varsities", loc: "Europe",
-                match: "Perfect for global exposure in Data Science.",
+                match: `Perfect for global exposure in applied ${major}.`,
                 funding: "Full tuition + €1,400/month stipend.", link: "#"
             }
         ];
@@ -156,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="opp-detail"><i class='bx bx-map'></i> ${opp.loc}</div>
                 <div class="opp-detail"><i class='bx bx-check-shield'></i> ${opp.match}</div>
                 <div class="opp-detail"><i class='bx bx-wallet'></i> ${opp.funding}</div>
-                <a href="${opp.link}" class="opp-link">View Details <i class='bx bx-right-arrow-alt'></i></a>
+                <a href="javascript:void(0)" class="opp-link view-details-btn" data-title="${opp.title}" data-uni="${opp.uni}">View Details <i class='bx bx-right-arrow-alt'></i></a>
             </div>
         `).join('');
         document.getElementById('res-opportunities').innerHTML = oppHtml;
@@ -169,11 +173,11 @@ document.addEventListener('DOMContentLoaded', () => {
             </li>
             <li>
                 <strong>Draft Statement of Purpose (SOP)</strong>
-                <span>Emphasize your 2 years of experience and how it prepares you for advanced research.</span>
+                <span>Emphasize your ${experience} years of experience and how it prepares you for advanced research.</span>
             </li>
             <li>
                 <strong>Gather Recommendation Letters</strong>
-                <span>Contact your former manager and a CS professor by next week.</span>
+                <span>Contact your former manager and a ${major} professor by next week.</span>
             </li>
             <li>
                 <strong>Take Language Test</strong>
@@ -218,5 +222,45 @@ document.addEventListener('DOMContentLoaded', () => {
         navDashboard.classList.add('active');
         navProfile.classList.remove('active');
         pageTitle.textContent = "Your Personalized Path";
+    });
+
+    // Modal Logic
+    const modal = document.getElementById('details-modal');
+    const closeBtn = document.querySelector('.close-btn');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+
+    // Attach event listeners dynamically since buttons are generated later
+    document.addEventListener('click', function(e) {
+        if(e.target && e.target.closest('.view-details-btn')) {
+            const btn = e.target.closest('.view-details-btn');
+            const title = btn.getAttribute('data-title');
+            const uni = btn.getAttribute('data-uni');
+            
+            modalTitle.textContent = `${title} at ${uni}`;
+            modalBody.innerHTML = `
+                <p><strong>Program Overview:</strong> This highly competitive program offers an incredible opportunity to advance your studies abroad.</p>
+                <p><strong>Application Requirements:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Updated CV & Statement of Purpose</li>
+                    <li>2 Letters of Recommendation</li>
+                    <li>Official Academic Transcripts</li>
+                </ul>
+                <div style="margin-top: 20px; text-align: right;">
+                    <button class="btn btn-primary" onclick="alert('This would redirect to the official university portal.')">Apply Now</button>
+                </div>
+            `;
+            modal.style.display = "block";
+        }
+    });
+
+    closeBtn.addEventListener('click', () => {
+        modal.style.display = "none";
+    });
+
+    window.addEventListener('click', (e) => {
+        if (e.target == modal) {
+            modal.style.display = "none";
+        }
     });
 });

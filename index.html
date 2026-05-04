@@ -103,7 +103,7 @@
                                 </div>
                                 <div class="input-group">
                                     <label>Major / Field of Study</label>
-                                    <input type="text" placeholder="e.g. Computer Science" required>
+                                    <input type="text" id="input-major" placeholder="e.g. Computer Science" required>
                                 </div>
                                 <div class="input-group">
                                     <label>GPA / Grades</label>
@@ -125,7 +125,7 @@
                                 <p class="step-desc">Any work or research experience?</p>
                                 <div class="input-group">
                                     <label>Years of Experience</label>
-                                    <input type="number" placeholder="e.g. 2" required>
+                                    <input type="number" id="input-experience" placeholder="e.g. 2" required>
                                 </div>
                                 <div class="input-group">
                                     <label>Recent Role / Title</label>
@@ -158,13 +158,25 @@
                                     <input type="text" placeholder="e.g. Germany, Canada, US" required>
                                 </div>
                                 <div class="input-group">
-                                    <label>Financial Situation / Budget</label>
-                                    <select required>
-                                        <option value="full_funding">Need Full Funding / Assistantship</option>
-                                        <option value="tuition_free">Looking for Tuition-Free + Low Living Cost</option>
-                                        <option value="partial">Can afford some tuition (Partial Scholarship)</option>
-                                        <option value="self">Self-funded</option>
-                                    </select>
+                                    <label>Financial Situation / Budget (Select all that apply)</label>
+                                    <div class="checkbox-group" id="input-finance">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" name="finance" value="Full Funding">
+                                            <span>Need Full Funding / Assistantship</span>
+                                        </label>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" name="finance" value="Tuition-Free">
+                                            <span>Looking for Tuition-Free + Low Living Cost</span>
+                                        </label>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" name="finance" value="Partial Scholarship">
+                                            <span>Can afford some tuition (Partial Scholarship)</span>
+                                        </label>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" name="finance" value="Self-funded">
+                                            <span>Self-funded</span>
+                                        </label>
+                                    </div>
                                 </div>
                                 <div class="input-group">
                                     <label>Long-term Goal</label>
@@ -233,6 +245,17 @@
                 </div>
             </div>
         </main>
+
+        <!-- Details Modal -->
+        <div id="details-modal" class="modal">
+            <div class="modal-content glass-panel">
+                <span class="close-btn">&times;</span>
+                <h2 id="modal-title">Opportunity Details</h2>
+                <div id="modal-body">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </div>
     </div>
     <script src="app.js"></script>
 </body>
